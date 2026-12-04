@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Speakify - Text to Speech</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Speakify<span>.</span></div>
+        <div class="nav-text">Text to Speech Converter</div>
+    </nav>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <span class="tag">AI POWERED VOICE GENERATOR</span>
+
+            <h1>Turn Your Text Into <span>Speech</span></h1>
+
+            <p>
+                Transform your written words into clear audio.
+                Type your text, choose a language, and listen instantly.
+            </p>
+        </section>
+
+        <section class="converter-card">
+
+            <form action="/convert" method="POST">
+
+                <div class="section-heading">
+                    <h2>Enter Your Text</h2>
+                    <span>Text Converter</span>
+                </div>
+
+                <textarea
+                    name="text"
+                    rows="7"
+                    placeholder="Type or paste your text here..."
+                    required></textarea>
+
+                <div class="form-bottom">
+
+                    <div class="language-box">
+                        <label for="language">Select Language</label>
+
+                        <select name="language" id="language">
+                            <option value="en">English</option>
+                            <option value="ta">Tamil</option>
+                            <option value="hi">Hindi</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="convert-btn">
+                        Generate Speech
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if audio_file %}
+
+            <div class="audio-section">
+
+                <h2>Your Audio Is Ready!</h2>
+
+                <audio controls>
+                    <source src="{{ url_for('play_audio') }}"
+                    type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+
+                <a href="{{ url_for('download') }}" class="download-btn">
+                    Download MP3 ↓
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer>
+            Made with Python, Flask and gTTS
+        </footer>
+
+    </main>
+
+</body>
+</html>
